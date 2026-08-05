@@ -1,0 +1,84 @@
+---
+import { jobs, stackLogo } from '../data/content.ts';
+---
+<hr class="divider" />
+<section id="career" class="section">
+  <div class="container">
+    <h2>Career</h2>
+    <div class="timeline">
+      {jobs.map((j, i) => (
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">
+              <span class="logo-tile"><img src={j.logo} alt={j.company} width="28" height="28" loading={i === 0 ? 'eager' : 'lazy'} /></span>
+              <div>
+                <h3>{j.role}</h3>
+                <p class="company">{j.company} · {j.location}</p>
+              </div>
+            </div>
+            <span class="period">{j.period}</span>
+          </div>
+          <p class="summary">{j.summary}</p>
+          <div class="narrative">
+            {j.narrative.split(/\n\s*\n/).map((para) => (
+              <p>{para.trim()}</p>
+            ))}
+          </div>
+          <div class="stack">
+            {j.stack.map((s) => (
+              <span class="tech-logo" title={s}>
+                <img src={stackLogo(s)} alt="" width="26" height="26" loading="lazy" />
+              </span>
+            ))}
+          </div>
+          {j.links && (
+            <div class="links">
+              {j.links.map((lk) => (
+                <a href={lk.href} target="_blank" rel="noopener">↗ {lk.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .timeline { display: flex; flex-direction: column; gap: 24px; }
+  .entry {
+    border-left: 2px solid var(--border); padding-left: 24px; position: relative;
+  }
+  .entry::before {
+    content: ''; position: absolute; left: -7px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+  }
+  .entry-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .entry-title { display: flex; align-items: center; gap: 14px; }
+  .logo-tile {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: #fff; border: 1px solid var(--border);
+  }
+  .logo-tile img { display: block; object-fit: contain; }
+  .entry h3 { color: #fff; font-size: 1.15rem; }
+  .company { color: var(--text-dim); font-size: 0.95rem; }
+  .period { color: var(--accent); font-size: 0.9rem; white-space: nowrap; }
+  .summary { color: var(--text); margin-top: 12px; font-size: 1rem; }
+  .stack { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .tech-logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px;
+    filter: grayscale(1); opacity: 0.7;
+    transition: filter 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  }
+  .tech-logo:hover { filter: grayscale(0); opacity: 1; transform: translateY(-2px); }
+  .tech-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .narrative { margin: 14px 0; }
+  .narrative p {
+    margin: 0 0 10px; font-size: 0.98rem; line-height: 1.65; color: var(--text-dim);
+    text-align: justify; text-justify: inter-word; hyphens: auto;
+  }
+  .narrative p:last-child { margin-bottom: 0; }
+  .links { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .links a { font-size: 0.9rem; font-weight: 500; }
+</style>

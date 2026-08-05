@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { site, socials, heroLogos } from '../data/content.ts';
+import photo from '../assets/photo.png';
+---
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Hello, I'm {site.name}.</h1>
+      <p class="subtitle">{site.title}</p>
+      <p class="pitch" set:html={site.pitch}></p>
+      <p class="tagline">{site.tagline}</p>
+      <div class="socials">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+            <span class="social-icon" style={`-webkit-mask-image:url(${s.icon});mask-image:url(${s.icon})`}></span>
+            {s.label}
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="hero-photo">
+      <Image src={photo} alt="Pierre Hanne" width={240} height={240} loading="eager" fetchpriority="high" />
+    </div>
+  </div>
+  <div class="container logos">
+    {heroLogos.map((l) => (
+      <span class="logo-tile" title={l.name}>
+        <img src={l.src} alt={l.name} width="32" height="32" loading="eager" />
+      </span>
+    ))}
+  </div>
+</section>
+<style>
+  .hero { padding: 128px 0 56px; }
+  .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+  .hero-text { flex: 1; }
+  .hero h1 { font-size: 3rem; font-weight: 800; color: #fff; line-height: 1.1; }
+  .subtitle { font-size: 1.25rem; color: var(--text); margin-top: 16px; }
+  .pitch { font-size: 1.05rem; color: var(--text-dim); margin-top: 20px; max-width: 560px; line-height: 1.7; }
+  .pitch :global(.hl) { color: var(--accent); font-weight: 600; }
+  .tagline { color: var(--text-dim); margin-top: 16px; font-style: italic; }
+  .socials { display: flex; gap: 20px; margin-top: 24px; }
+  .socials a { font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .social-icon {
+    display: inline-block; width: 18px; height: 18px;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    -webkit-mask-size: contain; mask-size: contain;
+  }
+  .hero-photo img {
+    border-radius: 50%; display: block; aspect-ratio: 1; object-fit: cover;
+    border: 3px solid var(--border);
+    box-shadow: 0 0 0 6px rgba(88,166,255,0.08), 0 20px 60px rgba(88,166,255,0.18);
+  }
+  .logos { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .logo-tile {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; border-radius: 12px;
+    background: #fff; border: 1px solid var(--border);
+    transition: transform 0.15s ease;
+  }
+  .logo-tile:hover { transform: translateY(-3px); }
+  .logo-tile img { display: block; }
+  @media (max-width: 720px) {
+    .hero-inner { flex-direction: column-reverse; text-align: center; }
+    .hero h1 { font-size: 2.25rem; }
+    .socials { justify-content: center; }
+    .logos { justify-content: center; }
+  }
+</style>

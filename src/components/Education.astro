@@ -1,0 +1,42 @@
+---
+import { education } from '../data/content.ts';
+---
+<hr class="divider" />
+<section id="education" class="section">
+  <div class="container">
+    <h2>Education</h2>
+    <div class="edu-grid">
+      {education.map((e) => (
+        <div class="card">
+          <div class="edu-head">
+            <div class="edu-title">
+              {e.logo && <span class="logo-tile"><img src={e.logo} alt={e.school} width="28" height="28" loading="lazy" /></span>}
+              <h3>{e.href ? <a href={e.href} target="_blank" rel="noopener">{e.school}</a> : e.school}</h3>
+            </div>
+            <span class="period">{e.period}</span>
+          </div>
+          <p class="detail">{e.detail}</p>
+          <p class="focus">{e.focus}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .edu-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .edu-title { display: flex; align-items: center; gap: 12px; }
+  .logo-tile {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: #fff; border: 1px solid var(--border);
+  }
+  .logo-tile img { display: block; object-fit: contain; }
+  .card h3 { color: #fff; font-size: 1.05rem; }
+  .card h3 a { color: #fff; }
+  .card h3 a:hover { color: var(--accent); }
+  .period { color: var(--accent); font-size: 0.9rem; white-space: nowrap; }
+  .detail { color: var(--text); margin: 6px 0; }
+  .focus { color: var(--text-dim); font-size: 0.9rem; }
+  @media (max-width: 720px) { .edu-grid { grid-template-columns: 1fr; } }
+</style>

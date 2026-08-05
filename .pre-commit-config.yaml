@@ -1,0 +1,31 @@
+# Pre-commit hooks — guard against committing things that shouldn't be pushed.
+# Setup:  pipx install pre-commit  (or: brew install pre-commit)
+#         pre-commit install
+# Run manually on everything:  pre-commit run --all-files
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Block accidental commit of large binaries (e.g. stray media, archives)
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+      # Prevent committing private keys / obvious secrets
+      - id: detect-private-key
+      # Fail if a merge conflict marker slips in
+      - id: check-merge-conflict
+      # Catch broken YAML / JSON before they reach CI
+      - id: check-yaml
+      - id: check-json
+      # Warn on files that only differ by case (breaks on case-insensitive FS)
+      - id: check-case-conflict
+      # Hygiene
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+  # Scan staged changes for credentials/tokens before they are committed
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks

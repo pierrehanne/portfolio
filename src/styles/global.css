@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0D1117;
+  --bg-card: #161B22;
+  --text: #C9D1D9;
+  --text-dim: #8B949E;
+  --accent: #58A6FF;
+  --border: #30363D;
+  --max-width: 960px;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+.section { padding: 72px 0; }
+.section h2 {
+  font-size: 1.75rem; font-weight: 700; margin-bottom: 32px; color: #fff;
+}
+
+.divider { border: 0; border-top: 1px solid var(--border); margin: 0 auto; max-width: var(--max-width); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+@media (max-width: 640px) {
+  .section { padding: 48px 0; }
+  .section h2 { font-size: 1.5rem; }
+}

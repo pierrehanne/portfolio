@@ -1,0 +1,44 @@
+---
+const base = import.meta.env.BASE_URL;
+const links = [
+  { label: 'Career', href: '#career' },
+  { label: 'Education', href: '#education' }
+];
+---
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href={base}>Pierre Hanne</a>
+    <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</nav>
+<style>
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(13,17,23,0.85); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { color: #fff; font-weight: 700; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--text-dim); font-size: 0.95rem; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-toggle { display: none; background: none; border: 0; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+  @media (max-width: 640px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+      position: absolute; top: 64px; left: 0; right: 0; flex-direction: column;
+      gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { padding: 14px 24px; border-top: 1px solid var(--border); }
+  }
+</style>
+<script>
+  const t = document.getElementById('navToggle');
+  const l = document.getElementById('navLinks');
+  t?.addEventListener('click', () => l?.classList.toggle('open'));
+  l?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => l.classList.remove('open')));
+</script>

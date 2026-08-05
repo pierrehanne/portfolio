@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Central vertical slab (primary orange) -->
+  <rect x="59" y="24" width="10" height="80" fill="#E8762C"/>
+  <!-- Central horizontal slab (blue) -->
+  <rect x="24" y="59" width="80" height="10" fill="#5B879B"/>
+  <!-- Upper / lower short verticals -->
+  <rect x="60.5" y="8" width="7" height="12" fill="#7199A6"/>
+  <rect x="60.5" y="108" width="7" height="12" fill="#7199A6"/>
+  <!-- Left / right short horizontals -->
+  <rect x="8" y="60.5" width="12" height="7" fill="#7199A6"/>
+  <rect x="108" y="60.5" width="12" height="7" fill="#7199A6"/>
+  <!-- Diagonal accent slabs -->
+  <rect x="38" y="38" width="7" height="18" fill="#C72035"/>
+  <rect x="83" y="38" width="7" height="18" fill="#1F457E"/>
+  <rect x="38" y="72" width="7" height="18" fill="#5C6692"/>
+  <rect x="83" y="72" width="7" height="18" fill="#7F9A3C"/>
+</svg>
