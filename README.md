@@ -33,7 +33,7 @@ All site content lives in **`src/data/content.ts`** — edit that file to update
 
 ## Local development
 
-Requires Node.js 20+.
+Requires Node.js 22.12+ (Astro's minimum). CI builds on Node 24 (current LTS).
 
 ```bash
 npm install       # install dependencies
