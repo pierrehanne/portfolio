@@ -3,24 +3,41 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Experience from '../components/Experience.astro';
+import Expertise from '../components/Expertise.astro';
 import Education from '../components/Education.astro';
 import Footer from '../components/Footer.astro';
-const base = import.meta.env.BASE_URL;
+import { profile } from '../data/content';
+import { getImage } from 'astro:assets';
+import paris from '../assets/paris.png';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(`${base}/`, Astro.site);
+const preview = await getImage({ src: paris, width: 1200, format: 'jpg' });
+const title = `${profile.name} — ${profile.role}`;
+const description = `${profile.name}, ${profile.role} ${profile.joining ? 'joining' : 'at'} Salesforce in Paris. ${profile.pitch}`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Pierre Hanne — Lead AI Engineer building AI-powered systems on AWS." />
-    <link rel="icon" type="image/png" href={`${base.replace(/\/$/, '')}/photo.png`} />
-    <title>Pierre Hanne — Lead AI Engineer</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/cloud.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta property="og:image:alt" content="Pierre Hanne working on a laptop above Paris" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <Nav />
     <main>
       <Hero />
       <Experience />
+      <Expertise />
       <Education />
     </main>
     <Footer />

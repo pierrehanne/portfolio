@@ -1,44 +1,121 @@
 ---
-const base = import.meta.env.BASE_URL;
+import { profile, socials } from '../data/content';
+import Icon from './Icon.astro';
 const links = [
-  { label: 'Career', href: '#career' },
-  { label: 'Education', href: '#education' }
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#career' },
+  { label: 'Expertise', href: '#expertise' },
+  { label: 'Education', href: '#education' },
 ];
 ---
-<nav class="nav">
-  <div class="container nav-inner">
-    <a class="brand" href={base}>Pierre Hanne</a>
-    <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">☰</button>
-    <ul class="nav-links" id="navLinks">
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+<header>
+  <nav class="container" aria-label="Main">
+    <a class="brand" href="#about">
+      <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/cloud.svg`} alt="" width="43" height="33" />
+      {profile.name}
+    </a>
+    <ul id="sections">
+      {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
     </ul>
-  </div>
-</nav>
+    <a class="button" href={socials.linkedin.href} target="_blank" rel="noopener" aria-label="Let’s connect on LinkedIn">
+      Let’s connect <Icon name="external" size={17} />
+    </a>
+    <button hidden type="button" aria-controls="sections" aria-expanded="false" aria-label="Menu">
+      <span class="open"><Icon name="menu" size={24} /></span>
+      <span class="close"><Icon name="close" size={24} /></span>
+    </button>
+  </nav>
+</header>
 <style>
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    background: rgba(13,17,23,0.85); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #032d6012;
   }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { color: #fff; font-weight: 700; }
-  .nav-links { display: flex; gap: 28px; list-style: none; }
-  .nav-links a { color: var(--text-dim); font-size: 0.95rem; }
-  .nav-links a:hover { color: var(--text); text-decoration: none; }
-  .nav-toggle { display: none; background: none; border: 0; color: var(--text); font-size: 1.4rem; cursor: pointer; }
-  @media (max-width: 640px) {
-    .nav-toggle { display: block; }
-    .nav-links {
-      position: absolute; top: 64px; left: 0; right: 0; flex-direction: column;
-      gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); display: none;
+  nav {
+    height: calc(var(--nav-height) - 1px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--navy);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 1.32rem; font-weight: 800; letter-spacing: -.045em; }
+  ul { display: flex; list-style: none; gap: clamp(24px, 2.8vw, 44px); font-weight: 600; }
+  li a { display: block; position: relative; padding-block: 10px; }
+  li a::after {
+    content: ''; position: absolute; inset: auto 0 2px; height: 3px;
+    background: var(--blue); border-radius: 2px; transform: scaleX(0); transition: transform .24s;
+  }
+  li a:hover, [aria-current] { color: var(--blue); }
+  li a[aria-current]::after { transform: scaleX(1); }
+  .button { min-height: 43px; padding-inline: 21px; font-size: .95rem; }
+  button, .close, [aria-expanded=true] .open { display: none; }
+  [aria-expanded=true] .close { display: block; }
+  @media (max-width: 940px) {
+    button:not([hidden]) { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; }
+    .button { margin-left: auto; margin-right: 14px; }
+    ul {
+      position: absolute; inset: 100% 0 auto; padding: 14px var(--gutter) 24px; gap: 6px;
+      background: white; box-shadow: 0 20px 24px #032d6012; flex-direction: column;
     }
-    .nav-links.open { display: flex; }
-    .nav-links li { padding: 14px 24px; border-top: 1px solid var(--border); }
+    nav:has(button[aria-expanded=false]:not([hidden])) ul { display: none; }
+    li a::after { display: none; }
+    nav:has(button[hidden]) ul { position: static; flex-direction: row; justify-content: space-between; gap: 0; padding: 0; box-shadow: none; font-size: clamp(.78rem, 3.5vw, 1rem); width: 100%; }
+    nav:has(button[hidden]) :is(.brand, .button) { display: none; }
   }
+  @media (max-width: 560px) {
+    .brand { font-size: 1.08rem; gap: 6px; }
+    .brand img { width: 34px; }
+    .button { font-size: .82rem; padding-inline: 13px; min-height: 38px; gap: 6px; margin-right: 8px; }
+  }
+  @media (max-width: 370px) { .button { display: none; } }
 </style>
 <script>
-  const t = document.getElementById('navToggle');
-  const l = document.getElementById('navLinks');
-  t?.addEventListener('click', () => l?.classList.toggle('open'));
-  l?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => l.classList.remove('open')));
+  const nav = document.querySelector('header nav')!;
+  const toggle = nav.querySelector('button')!;
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('#sections a')];
+  const sections = links.map(link => document.querySelector<HTMLElement>(link.hash)!);
+  toggle.hidden = false;
+  function setMenu(open: boolean) {
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) links[0].focus({ preventScroll: true });
+  }
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('header button')) setMenu(false);
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!nav.contains(event.target as Node)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  let active = -1;
+  function updateSection() {
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    // Both final sections can fit together, particularly on tall screens.
+    const target = links.findIndex(link => link.hash === location.hash);
+    let index = sections.findLastIndex(section => section.getBoundingClientRect().top <= window.innerHeight * .35);
+    if (bottom) {
+      index = target >= 0 && sections[target].getBoundingClientRect().top >= nav.clientHeight - 1
+        ? target : links.length - 1;
+    }
+    if (index === active) return;
+    active = index;
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  updateSection();
+  window.addEventListener('scroll', updateSection, { passive: true });
+  window.addEventListener('resize', updateSection);
+  window.addEventListener('hashchange', updateSection);
 </script>

@@ -1,13 +1,26 @@
 ---
-const year = 2026;
+import { profile, socials } from '../data/content';
+import Icon from './Icon.astro';
 ---
-<hr class="divider" />
-<footer class="footer">
+<footer>
   <div class="container">
-    <p>© {year} Pierre Hanne. Built in Paris.</p>
+    <p>© {new Date().getFullYear()} {profile.name}. Built in Paris.</p>
+    {Object.values(socials).map(social => (
+      <a href={social.href} target="_blank" rel="noopener">{social.label}<Icon name="external" size={16} /></a>
+    ))}
+    <a class="top" href="#about" aria-label="Back to top"><Icon name="up" /></a>
   </div>
 </footer>
 <style>
-  .footer { padding: 32px 0; text-align: center; }
-  .footer p { color: var(--text-dim); font-size: 0.85rem; }
+  footer { background: var(--navy); color: white; font-size: .96rem; }
+  .container { display: flex; align-items: center; gap: 30px; padding-block: 40px; }
+  p { margin-right: auto; }
+  a { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+  a:hover { color: #90d0fe; }
+  .top { width: 44px; height: 44px; justify-content: center; border: 1px solid #ffffff73; border-radius: 50%; }
+  @media (max-width: 640px) {
+    .container { flex-wrap: wrap; gap: 20px; }
+    p { width: 100%; }
+    .top { margin-left: auto; }
+  }
 </style>

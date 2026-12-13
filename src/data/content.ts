@@ -1,103 +1,138 @@
-export interface SocialLink { label: string; href: string; icon: string; }
-export interface JobLink { label: string; href: string; }
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export const profile = {
+  name: 'Pierre Hanne',
+  role: 'Senior Forward Deployed Engineer',
+  location: 'Paris, France',
+  company: 'Salesforce',
+  logo: `${base}/logos/co-salesforce.svg`,
+  joining: true,
+  pitch: 'I build AI agents with the teams who use them. At IDEMIA, we took our AI platform from prototype to 500+ monthly users.',
+};
+
+export const socials = {
+  linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pierre-hanne-a590b5132', icon: `${base}/logos/linkedin.svg` },
+  github: { label: 'GitHub', href: 'https://github.com/pierrehanne', icon: `${base}/logos/github.svg` },
+};
+
+const techLogos = {
+  AWS: 'aws', Terraform: 'terraform', Airflow: 'airflow', Docker: 'docker',
+  Python: 'python', Scala: 'scala', TypeScript: 'typescript', Spark: 'spark',
+  Flink: 'flink', PyTorch: 'pytorch', PostgreSQL: 'postgresql',
+};
+
+type Technology = keyof typeof techLogos;
+export const stackLogo = (name: Technology) => `${base}/logos/${techLogos[name]}.svg`;
+
 export interface Job {
-  company: string; logo: string; role: string; period: string; location: string;
-  summary: string; narrative: string; stack: string[]; links?: JobLink[];
+  company: string;
+  logo: string;
+  role: string;
+  period: string;
+  location: string;
+  summary: string;
+  narrative: string[];
+  stack?: Technology[];
+  link?: { label: string; href: string };
 }
-export interface EduItem { school: string; logo?: string; href?: string; detail: string; period: string; focus: string; }
-export interface Logo { name: string; src: string; }
-
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-
-export const techLogos: Record<string, string> = {
-  'Terraform': `${BASE}/logos/terraform.svg`,
-  'Airflow': `${BASE}/logos/airflow.svg`,
-  'Docker': `${BASE}/logos/docker.svg`,
-  'Python': `${BASE}/logos/python.svg`,
-  'Scala': `${BASE}/logos/scala.svg`,
-  'TypeScript': `${BASE}/logos/typescript.svg`,
-  'JavaScript': `${BASE}/logos/javascript.svg`,
-  'Spark': `${BASE}/logos/spark.svg`,
-  'Flink': `${BASE}/logos/flink.svg`,
-  'Hadoop': `${BASE}/logos/hadoop.svg`,
-  'React': `${BASE}/logos/react.svg`,
-  'Next.js': `${BASE}/logos/nextjs.svg`,
-  'NestJS': `${BASE}/logos/nestjs.svg`,
-  'Tableau': `${BASE}/logos/tableau.svg`,
-  'Dash': `${BASE}/logos/dash.svg`,
-  'PyTorch': `${BASE}/logos/pytorch.svg`,
-  'PostgreSQL': `${BASE}/logos/postgresql.svg`,
-  'Redis': `${BASE}/logos/redis.svg`,
-  'VS Code': `${BASE}/logos/vscode.svg`,
-  'Jupyter': `${BASE}/logos/jupyter.svg`,
-  'GitHub': `${BASE}/logos/github.svg`,
-  'GitHub Actions': `${BASE}/logos/githubactions.svg`,
-  'Jenkins': `${BASE}/logos/jenkins.svg`,
-  'Bitbucket': `${BASE}/logos/bitbucket.svg`,
-  'Confluence': `${BASE}/logos/confluence.svg`,
-  'Jira': `${BASE}/logos/jira.svg`,
-};
-
-export const stackLogo = (name: string): string =>
-  techLogos[name] ?? `${BASE}/logos/aws.svg`;
-
-export const site = {
-  name: 'Pierre',
-  title: 'Lead AI Engineer - building AI-powered systems on AWS',
-  // Rendered as HTML - highlighted terms use <span class="hl"> for the blue accent.
-  pitch:
-    'I know three things well - <span class="hl">Applied AI</span>, <span class="hl">Cloud Architecture</span> and <span class="hl">Data Engineering</span>. My goal is to bridge the gap between what artificial intelligence can do and what enterprises actually need.',
-  // TODO: review tagline wording with Pierre
-  tagline: 'Technology is the means, not the goal.',
-};
-
-export const socials: SocialLink[] = [
-  { label: 'GitHub', href: 'https://github.com/pierrehanne', icon: `${BASE}/logos/github.svg` },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pierre-hanne-a590b5132', icon: `${BASE}/logos/linkedin.svg` },
-];
-
-// Official brand logos (Devicon), self-hosted in public/logos/
-// Ordered by category: Cloud & Infra → Languages → Data & Orchestration
-export const heroLogos: Logo[] = [
-  { name: 'AWS', src: `${BASE}/logos/aws.svg` },
-  { name: 'Terraform', src: `${BASE}/logos/terraform.svg` },
-  { name: 'Docker', src: `${BASE}/logos/docker.svg` },
-  { name: 'Python', src: `${BASE}/logos/python.svg` },
-  { name: 'Scala', src: `${BASE}/logos/scala.svg` },
-  { name: 'TypeScript', src: `${BASE}/logos/typescript.svg` },
-  { name: 'Apache Spark', src: `${BASE}/logos/spark.svg` },
-  { name: 'Apache Flink', src: `${BASE}/logos/flink.svg` },
-  { name: 'Apache Airflow', src: `${BASE}/logos/airflow.svg` },
-];
 
 export const jobs: Job[] = [
   {
-    company: 'IDEMIA', logo: `${BASE}/logos/co-idemia.png`, role: 'Lead AI Engineer', period: '2025 - Present', location: 'Headquarters, France',
-    summary: 'Own the architecture and lead development of INSIDER, IDEMIA\'s multi-tenant GenAI platform - now serving 500+ recurring monthly users across internal teams and external customers.',
-    narrative: 'Took the award-winning INSIDER MVP to production as a multi-tenant platform, owning the architecture and leading development while shaping the roadmap with the Chief Data Officer and mentoring junior engineers.\n\nArchitected a governed GenAI platform - a web app and admin panel enforcing company security and data-governance policy - powering agentic use cases from document and deck generation to LLM-native dashboards and email-triggered workflows. Built and exposed MCP servers to external customers, including a Text2SQL service for querying product data. Established the evaluation and monitoring layer with MLflow, LLM-as-judge, and human annotation to keep quality measurable.\n\nDrove organization-wide adoption through an internal AI Ambassador Program, and opened the platform to external customers - scaling INSIDER to 500+ recurring monthly users.',
-    stack: ['AWS', 'Terraform', 'Docker', 'Jenkins', 'Bitbucket', 'Confluence', 'Jira', 'TypeScript', 'JavaScript', 'Python', 'React', 'Next.js', 'NestJS', 'Spark', 'Airflow', 'PostgreSQL'],
-    links: [
-      { label: `Read: "Generative AI is not a wave; it's a decision shift"`, href: 'https://www.idemia.com/insights/generative-ai-not-wave-its-decision-shift' },
+    company: profile.company,
+    logo: profile.logo,
+    role: profile.role,
+    period: profile.joining ? 'Incoming' : '2026 – Present',
+    location: profile.location,
+    summary: profile.joining
+      ? 'I’ll work directly with enterprise customers to build and deploy agents on Agentforce.'
+      : 'I work directly with enterprise customers to build and deploy agents on Agentforce.',
+    narrative: [
+      profile.joining
+        ? 'My focus will be connecting agents to customer data and APIs, defining which actions need human approval and testing performance on real customer workflows.'
+        : 'I connect agents to customer data and APIs, define which actions need human approval and test performance on real customer workflows.',
     ],
   },
   {
-    company: 'IDEMIA', logo: `${BASE}/logos/co-idemia.png`, role: 'Machine Learning Engineer', period: '2023 - 2025', location: 'Headquarters, France',
-    summary: 'Part of IDEMIA\'s global data team, building data pipelines and services on AWS - then co-building the award-winning GenAI MVP that became INSIDER.',
-    narrative: 'I joined IDEMIA\'s global data team - engineers across France, Poland, Morocco, and Spain - responsible for collecting internal and product data and turning it into data services exposed internally and to customers: dashboards, streaming dashboards, ML models like fraud detection and inventory forecasting, and GenAI services. My first focus was collecting eSIM events emitted by IDEMIA\'s SMDP+ product, building the batch and streaming pipelines behind them. I then moved to the platform side, designing reusable AWS Terraform modules and generic libraries and building the Airflow DAG pipelines the wider team ran on.\n\nWhen C-level leadership asked whether IDEMIA should buy or build a GenAI capability, I joined an AWS GenAI program and a team of three to answer it by building one. We shipped INSIDER, a web-app MVP that runs RAG over internal documents while respecting IDEMIA\'s privacy constraints - and it won the Group IT Trophy for Most Innovative Project of the Year. I owned the backend, building a custom orchestration layer over the Bedrock Converse API to create agents and attach tools, which cut the friction of reaching internal information and improved how knowledge flows across the organization.',
-    stack: ['AWS', 'Terraform', 'Docker', 'Jenkins', 'Bitbucket', 'Confluence', 'Jira', 'Scala', 'TypeScript', 'Python', 'Spark', 'Flink', 'Airflow', 'PostgreSQL', 'Redis'],
-    links: [
-      { label: 'Read: “How IDEMIA leverages AWS to improve productivity in manufacturing”', href: 'https://aws.amazon.com/fr/blogs/industries/idemia-how-a-global-leader-in-identity-leverages-aws-to-improve-productivity-in-manufacturing/' },
+    company: 'IDEMIA', logo: `${base}/logos/co-idemia.png`, role: 'GenAI Domain Lead',
+    period: '2025 – 2026', location: 'France',
+    summary: 'Owned the architecture and backend of INSIDER, IDEMIA’s AI platform. Led AI red teaming on AWS.',
+    narrative: [
+      'I led the team that took INSIDER to production on Amazon Bedrock and AgentCore. I set priorities with the Chief Data Officer and built an MCP server so customers could query product data in plain English.',
+      'I designed the red teaming program with our CISO, cybersecurity and security operations teams. To track INSIDER’s quality, I paired automated evaluations in MLflow with human review.',
+      'I also led engineering for eSIM analytics and AI agents on Smart Connect AI (SCAI). Mobile operators can investigate eSIM issues and approve fixes in the same conversation.',
     ],
+    stack: ['AWS', 'Python', 'TypeScript', 'PostgreSQL', 'Docker', 'Terraform'],
+    link: { label: 'Explore Smart Connect AI at IDEMIA', href: 'https://www.idemia.com/data-analytics-ai-esim' },
   },
   {
-    company: 'Société Générale', logo: `${BASE}/logos/co-societegenerale.svg`, role: 'Data Scientist', period: '2021 - 2023', location: 'Headquarters, France',
-    summary: 'Data Scientist in the HR Datalab, working on group-wide HR data from the on-premise HR DataHub - from exploratory PoCs to a production NLP classification system.',
-    narrative: 'Inside the HR Datalab, I worked on group-wide HR data drawn from the on-premise HR DataHub, delivering exploratory PoCs and analyses across HRIS domains that surfaced actionable insights - and a high-ROI opportunity in training-catalog classification.\n\nTraining catalogs were tagged manually, with the same topic mapped inconsistently across sources, so I built an NLP text-classification model to map 200K+ courses to a single source-of-truth taxonomy, reaching 94% accuracy and saving 4 FTE/month. To keep pace with continuous catalog ingestion feeding the website, I productionized the classifier into the ingestion pipeline alongside a data architect, DevOps, and an ML engineer, so every new training is auto-tagged on ingest and displays with the correct topic automatically.',
-    stack: ['VS Code', 'Jupyter', 'GitHub', 'GitHub Actions', 'Hadoop', 'Spark', 'Python', 'PyTorch', 'Dash', 'Tableau'],
+    company: 'IDEMIA', logo: `${base}/logos/co-idemia.png`, role: 'Data Scientist',
+    period: '2023 – 2024', location: 'France',
+    summary: 'Built pipelines that processed about 1 million eSIM events a day for customer billing and KPI reporting.',
+    narrative: [
+      'I tuned batch and streaming pipelines for cost and throughput and improved recovery after ingestion failures.',
+      'Two colleagues and I built the first INSIDER prototype. I wrote the backend that let agents search internal documents and call tools through Amazon Bedrock.',
+      'I helped build an AWS IoT system that used machine learning to flag abnormal robot vibrations. The program reported up to 10% less downtime and a two-year increase in robot lifespan.',
+    ],
+    stack: ['AWS', 'Scala', 'Spark', 'Flink', 'Airflow', 'Python'],
+    link: { label: 'How IDEMIA used AWS IoT to reduce robot downtime', href: 'https://aws.amazon.com/fr/blogs/industries/idemia-how-a-global-leader-in-identity-leverages-aws-to-improve-productivity-in-manufacturing/' },
+  },
+  {
+    company: 'Société Générale', logo: `${base}/logos/co-societegenerale.svg`, role: 'Data Scientist',
+    period: '2021 – 2022', location: 'France',
+    summary: 'Automated tagging for 100,000 training courses across 20 topics, saving the equivalent of three full-time roles.',
+    narrative: [
+      'I built NLP models to analyze HR survey responses and classify course descriptions. We integrated the classifier into the catalog pipeline so new courses arrived with the right topic already assigned.',
+    ],
+    stack: ['Python', 'PyTorch', 'Spark'],
   },
 ];
 
-export const education: EduItem[] = [
-  { school: 'ESIEA', logo: `${BASE}/logos/co-esiea.png`, href: 'https://www.esiea.fr/en/homepage/', detail: "Master's degree, Engineering School", period: '2015 - 2021', focus: 'Big Data, Data Science, Computer Science, Cloud Architecture, Cybersecurity.' },
-  { school: 'Sherbrooke University', logo: `${BASE}/logos/co-sherbrooke.png`, href: 'https://www.usherbrooke.ca', detail: 'Exchange semester, Engineering Department', period: '2020', focus: 'Design patterns, Distributed Programs, Databases, Network, Management.' },
+export const features = [
+  {
+    title: 'From data scientist to GenAI domain lead',
+    format: 'IDEMIA interview',
+    duration: '4 min 30 sec',
+    icon: 'play',
+    href: 'https://www.youtube.com/watch?v=pI2Uu-LL5HU',
+  },
+  {
+    title: 'Who’s accountable when AI shapes a decision?',
+    format: 'My article for IDEMIA',
+    duration: '4 min read',
+    icon: 'article',
+    href: 'https://www.idemia.com/insights/generative-ai-not-wave-its-decision-shift',
+  },
+] as const;
+
+export const expertise = [
+  {
+    title: 'AI agents',
+    tools: 'Agentforce, Amazon Bedrock and AgentCore',
+    methods: 'RAG, fine-tuning, inference optimization, evaluation and AI red teaming',
+  },
+  {
+    title: 'Data engineering',
+    tools: 'Apache Spark, Flink, Airflow and Kedro',
+    methods: 'Batch processing, event streaming and real-time analytics',
+  },
+  {
+    title: 'Cloud & DevOps',
+    tools: 'AWS, Terraform, Docker, Kubernetes, Jenkins and GitHub Actions',
+    methods: 'Infrastructure as code, continuous delivery, MLOps and LLMOps',
+  },
+];
+
+export const languages = [
+  { title: 'Programming', value: 'Python, TypeScript, JavaScript, Scala, Go and SQL' },
+  { title: 'Languages', value: 'French (native) and English (fluent)' },
+];
+
+export const certifications = [
+  'AWS Certified Solutions Architect – Associate',
+  'AWS Certified Data Engineer – Associate',
+];
+
+export const education = [
+  { school: 'ESIEA, Paris', logo: `${base}/logos/co-esiea.png`, href: 'https://www.esiea.fr/en/homepage/', detail: 'Master’s degree in engineering', period: '2015 – 2021', focus: 'Major in AI and Data Science' },
+  { school: 'Université de Sherbrooke', logo: `${base}/logos/co-sherbrooke.png`, href: 'https://www.usherbrooke.ca', detail: 'Engineering exchange semester', period: '2020', focus: 'Distributed systems, databases and software design' },
 ];

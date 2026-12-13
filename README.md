@@ -17,11 +17,11 @@ A fast, static single-page site built with [Astro](https://astro.build/) and dep
 portfolio/
 ├── public/
 │   ├── logos/            # Self-hosted brand SVGs (Devicon) + company/social logos
-│   ├── photo.png         # Profile photo / favicon
+│   ├── cloud.svg         # Personal mark and favicon
 │   └── .nojekyll         # Lets Pages serve the _astro/ asset folder
 ├── src/
 │   ├── assets/           # Images processed by Astro (optimized at build)
-│   ├── components/       # Nav, Hero, Experience, Education, Footer
+│   ├── components/       # Nav, Hero, Experience, Expertise, Education, Footer, Icon
 │   ├── data/content.ts   # Single source of truth: bio, jobs, education, tech logos
 │   ├── pages/index.astro # The one page
 │   └── styles/global.css # Global styles / theme tokens
@@ -29,7 +29,14 @@ portfolio/
 └── .github/workflows/    # Pages deploy workflow
 ```
 
-All site content lives in **`src/data/content.ts`** — edit that file to update the bio, career entries, education, or the tech-logo mapping.
+Edit **`src/data/content.ts`** to update the bio, career, featured links, expertise, education and certifications.
+Set `profile.joining` to `false` when the Salesforce role starts. This updates the intro,
+job description, metadata and Salesforce start date. The dates assume a 2026 transition.
+
+Astro generates responsive WebP images and a JPEG for social previews from
+`src/assets/paris.png`, an illustration based on Pierre’s original avatar.
+The [Salesforce logo](https://commons.wikimedia.org/wiki/File:Salesforce.com_logo.svg)
+is hosted locally, as is DM Sans via Fontsource.
 
 ## Local development
 
@@ -37,7 +44,7 @@ Requires Node.js 22.12+ (Astro's minimum). CI builds on Node 24 (current LTS).
 
 ```bash
 npm install       # install dependencies
-npm run dev       # start the dev server (http://localhost:4321)
+npm run dev       # start the dev server (http://localhost:4321/portfolio/)
 npm run build     # build the static site into ./docs
 npm run preview   # preview the production build locally
 ```

@@ -1,84 +1,161 @@
 ---
-import { jobs, stackLogo } from '../data/content.ts';
+import { features, jobs, profile, stackLogo } from '../data/content';
+import Icon from './Icon.astro';
 ---
-<hr class="divider" />
-<section id="career" class="section">
-  <div class="container">
-    <h2>Career</h2>
-    <div class="timeline">
-      {jobs.map((j, i) => (
-        <div class="entry">
-          <div class="entry-head">
-            <div class="entry-title">
-              <span class="logo-tile"><img src={j.logo} alt={j.company} width="28" height="28" loading={i === 0 ? 'eager' : 'lazy'} /></span>
-              <div>
-                <h3>{j.role}</h3>
-                <p class="company">{j.company} · {j.location}</p>
-              </div>
-            </div>
-            <span class="period">{j.period}</span>
+<section id="career" class="container section" aria-labelledby="experience">
+  <div class="heading">
+    <h2 id="experience">Experience</h2>
+    <button hidden type="button" aria-controls="roles">
+      <span class="expand"><Icon name="expand" size={17} /> Expand all</span>
+      <span class="collapse"><Icon name="collapse" size={17} /> Collapse all</span>
+    </button>
+  </div>
+  <div id="roles">
+    {jobs.map((job) => (
+      <details>
+        <summary>
+          <div class="logo"><img src={job.logo} alt="" width="50" height="44" loading="lazy" /></div>
+          <div class="identity">
+            <h3>{job.role}</h3>
+            <div class="byline"><strong>{job.company}</strong><span>{job.location}</span></div>
           </div>
-          <p class="summary">{j.summary}</p>
-          <div class="narrative">
-            {j.narrative.split(/\n\s*\n/).map((para) => (
-              <p>{para.trim()}</p>
-            ))}
-          </div>
-          <div class="stack">
-            {j.stack.map((s) => (
-              <span class="tech-logo" title={s}>
-                <img src={stackLogo(s)} alt="" width="26" height="26" loading="lazy" />
-              </span>
-            ))}
-          </div>
-          {j.links && (
-            <div class="links">
-              {j.links.map((lk) => (
-                <a href={lk.href} target="_blank" rel="noopener">↗ {lk.label}</a>
-              ))}
-            </div>
+          <span class:list={['period', { incoming: profile.joining && job.company === profile.company }]}>{job.period}</span>
+          <span class="toggle"><Icon name="chevron" /></span>
+          <p>{job.summary}</p>
+        </summary>
+        <div class="story">
+          {job.narrative.map(paragraph => <p>{paragraph}</p>)}
+          {job.stack && (
+            <ul aria-label="Technology stack">
+              {job.stack.map(name => <li><img src={stackLogo(name)} alt="" width="17" height="17" loading="lazy" />{name}</li>)}
+            </ul>
+          )}
+          {job.link && (
+            <a href={job.link.href} target="_blank" rel="noopener">{job.link.label}<Icon name="external" size={16} /></a>
           )}
         </div>
-      ))}
-    </div>
+      </details>
+    ))}
+  </div>
+  <div class="features">
+    {features.map(feature => (
+      <a href={feature.href} target="_blank" rel="noopener">
+        <span class="symbol"><Icon name={feature.icon} size={22} /></span>
+        <span>
+          <span class="source">{feature.format} · {feature.duration}</span>
+          <strong>{feature.title}</strong>
+        </span>
+        <Icon name="external" size={18} />
+      </a>
+    ))}
   </div>
 </section>
 <style>
-  .timeline { display: flex; flex-direction: column; gap: 24px; }
-  .entry {
-    border-left: 2px solid var(--border); padding-left: 24px; position: relative;
+  .section { padding-top: clamp(30px, 3vw, 52px); }
+  .heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  h2 { margin: 0; }
+  button { color: var(--blue); font-size: .96rem; font-weight: 650; padding: 10px 0 10px 10px; }
+  button:hover, a:hover { color: var(--deep-blue); }
+  button span { display: flex; align-items: center; gap: 7px; }
+  button:not(.all) .collapse, button.all .expand { display: none; }
+  details { border-top: 1px solid var(--line); --indent: 90px; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary {
+    display: grid;
+    grid-template-columns: var(--indent) 1fr auto auto;
+    grid-template-areas: 'logo title date arrow' '. description description .';
+    align-items: center; padding: 30px 0; cursor: pointer; list-style: none;
   }
-  .entry::before {
-    content: ''; position: absolute; left: -7px; top: 6px;
-    width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+  summary::-webkit-details-marker { display: none; }
+  .logo {
+    grid-area: logo; width: 66px; height: 66px;
+    display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 17px;
+    box-shadow: 0 3px 7px #032d6007;
   }
-  .entry-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .entry-title { display: flex; align-items: center; gap: 14px; }
-  .logo-tile {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
-    background: #fff; border: 1px solid var(--border);
+  .logo img, li img { object-fit: contain; }
+  .identity { grid-area: title; }
+  h3 { transition: color .2s; }
+  summary:hover h3 { color: var(--blue); }
+  .byline { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .byline strong { color: var(--blue); font-weight: 650; }
+  .byline span { display: flex; align-items: center; gap: 10px; }
+  .byline span::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: #89a0b7; }
+  .period { grid-area: date; margin-left: 14px; white-space: nowrap; font-size: .94rem; font-weight: 550; }
+  .incoming {
+    background: var(--sky); color: var(--deep-blue); font-weight: 650; font-size: .85rem;
+    display: flex; align-items: center; gap: 8px; border-radius: 50px; padding: 5px 13px;
   }
-  .logo-tile img { display: block; object-fit: contain; }
-  .entry h3 { color: #fff; font-size: 1.15rem; }
-  .company { color: var(--text-dim); font-size: 0.95rem; }
-  .period { color: var(--accent); font-size: 0.9rem; white-space: nowrap; }
-  .summary { color: var(--text); margin-top: 12px; font-size: 1rem; }
-  .stack { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .tech-logo {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 26px; height: 26px;
-    filter: grayscale(1); opacity: 0.7;
-    transition: filter 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  .incoming::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .toggle {
+    grid-area: arrow; margin-left: 32px; display: grid; place-items: center; width: 38px; height: 38px;
+    color: var(--navy); border-radius: 50%; border: 1px solid var(--line); transition: transform .3s, background-color .25s;
   }
-  .tech-logo:hover { filter: grayscale(0); opacity: 1; transform: translateY(-2px); }
-  .tech-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .narrative { margin: 14px 0; }
-  .narrative p {
-    margin: 0 0 10px; font-size: 0.98rem; line-height: 1.65; color: var(--text-dim);
-    text-align: justify; text-justify: inter-word; hyphens: auto;
+  summary:hover .toggle, details[open] .toggle { background: var(--sky); }
+  details[open] .toggle { transform: rotate(180deg); }
+  summary p { grid-area: description; margin-top: 10px; font-size: 1.05rem; }
+  .story { margin: -12px 0 32px var(--indent); max-width: 74ch; }
+  .story p { margin-bottom: 14px; }
+  ul { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 20px; }
+  li, .story a { display: inline-flex; gap: 7px; align-items: center; font-size: .9rem; font-weight: 550; }
+  .story a { margin-top: 20px; color: var(--blue); font-weight: 650; }
+  .story a:hover { text-decoration: underline; }
+  a svg { flex: none; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 5%; margin-top: 38px; }
+  .features a { display: flex; gap: 16px; align-items: center; color: var(--navy); }
+  .features a:hover { color: var(--blue); }
+  .symbol { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--sky); color: var(--blue); }
+  .features a > svg { margin-left: auto; color: var(--blue); }
+  .features strong { display: block; font-size: 1.1rem; line-height: 1.35; letter-spacing: -.02em; }
+  .source { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 550; color: var(--text); }
+  @media (max-width: 900px) { .features { grid-template-columns: 1fr; } }
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      interpolate-size: allow-keywords; overflow: clip; height: 0; opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      details::details-content {
+        transition: height .32s ease, opacity .28s, content-visibility .32s allow-discrete;
+      }
+    }
+    details[open]::details-content { height: auto; opacity: 1; }
+    .story { margin-top: 0; }
+    summary { padding-bottom: 22px; }
   }
-  .narrative p:last-child { margin-bottom: 0; }
-  .links { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
-  .links a { font-size: 0.9rem; font-weight: 500; }
+  @media (max-width: 760px) {
+    .features a { gap: 12px; }
+    .symbol { width: 40px; height: 40px; }
+    .source { font-size: .8rem; }
+    .features strong { font-size: 1rem; }
+    .heading { margin-bottom: 14px; }
+    button { font-size: .86rem; }
+    details { --indent: 62px; }
+    summary {
+      grid-template-columns: var(--indent) 1fr auto; padding: 24px 0;
+      grid-template-areas: 'logo title arrow' '. date arrow' 'description description description';
+    }
+    .logo { width: 50px; height: 50px; border-radius: 13px; align-self: start; }
+    .logo img { width: 38px; height: 34px; }
+    .period { justify-self: start; margin: 5px 0 0; font-size: .82rem; }
+    .incoming { padding: 2px 9px; font-size: .75rem; }
+    .toggle { margin-left: 6px; width: 32px; height: 32px; align-self: start; }
+    .byline { gap: 7px; font-size: .88rem; flex-wrap: wrap; }
+    summary p { font-size: 1rem; margin-top: 14px; }
+    .story { margin-left: 0; }
+  }
 </style>
+<script>
+  const control = document.querySelector<HTMLButtonElement>('#career button')!;
+  const roles = [...document.querySelectorAll<HTMLDetailsElement>('#roles details')];
+  function sync() {
+    control.classList.toggle('all', roles.every(role => role.open));
+  }
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    const open = !roles.every(role => role.open);
+    roles.forEach(role => role.open = open);
+    sync();
+  });
+  roles.forEach(role => role.addEventListener('toggle', sync));
+  sync();
+</script>

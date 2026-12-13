@@ -1,42 +1,40 @@
 ---
-import { education } from '../data/content.ts';
+import { certifications, education, stackLogo } from '../data/content';
+import Icon from './Icon.astro';
 ---
-<hr class="divider" />
-<section id="education" class="section">
-  <div class="container">
-    <h2>Education</h2>
-    <div class="edu-grid">
-      {education.map((e) => (
-        <div class="card">
-          <div class="edu-head">
-            <div class="edu-title">
-              {e.logo && <span class="logo-tile"><img src={e.logo} alt={e.school} width="28" height="28" loading="lazy" /></span>}
-              <h3>{e.href ? <a href={e.href} target="_blank" rel="noopener">{e.school}</a> : e.school}</h3>
-            </div>
-            <span class="period">{e.period}</span>
-          </div>
-          <p class="detail">{e.detail}</p>
-          <p class="focus">{e.focus}</p>
+<section id="education" class="container section" aria-labelledby="education-heading">
+  <h2 id="education-heading">Education &amp; certifications</h2>
+  <div class="schools">
+    {education.map(school => (
+      <div class="school">
+        <img src={school.logo} width="48" height="48" loading="lazy" alt="" />
+        <div>
+          <p class="period">{school.period}</p>
+          <h3><a href={school.href} target="_blank" rel="noopener">{school.school}<Icon name="external" size={18} /></a></h3>
+          <p class="degree">{school.detail}</p>
+          <p>{school.focus}</p>
         </div>
-      ))}
-    </div>
+      </div>
+    ))}
   </div>
+  <ul class="certifications" aria-label="Certifications">
+    {certifications.map(name => (
+      <li><img src={stackLogo('AWS')} width="48" height="36" loading="lazy" alt="" />{name}</li>
+    ))}
+  </ul>
 </section>
 <style>
-  .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .edu-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-  .edu-title { display: flex; align-items: center; gap: 12px; }
-  .logo-tile {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
-    background: #fff; border: 1px solid var(--border);
+  .schools, .certifications { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6vw; }
+  .school, li { display: flex; gap: 20px; }
+  .certifications { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 30px; }
+  li { align-items: center; color: var(--navy); font-weight: 650; }
+  img { flex: none; object-fit: contain; }
+  .period { font-size: .92rem; font-weight: 650; color: var(--deep-blue); }
+  a { display: inline-flex; gap: 10px; align-items: center; margin-top: 6px; }
+  a:hover { color: var(--blue); }
+  a svg { flex: none; color: var(--blue); }
+  .degree { color: var(--navy); font-weight: 600; margin: 14px 0 4px; }
+  @media (max-width: 840px) {
+    .schools, .certifications { grid-template-columns: 1fr; gap: 28px; }
   }
-  .logo-tile img { display: block; object-fit: contain; }
-  .card h3 { color: #fff; font-size: 1.05rem; }
-  .card h3 a { color: #fff; }
-  .card h3 a:hover { color: var(--accent); }
-  .period { color: var(--accent); font-size: 0.9rem; white-space: nowrap; }
-  .detail { color: var(--text); margin: 6px 0; }
-  .focus { color: var(--text-dim); font-size: 0.9rem; }
-  @media (max-width: 720px) { .edu-grid { grid-template-columns: 1fr; } }
 </style>

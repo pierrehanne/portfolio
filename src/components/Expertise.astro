@@ -1,0 +1,42 @@
+---
+import { expertise, languages } from '../data/content';
+---
+<section class="section" id="expertise" aria-labelledby="expertise-heading">
+  <div class="container">
+    <h2 id="expertise-heading">Expertise</h2>
+    <div class="fields">
+      {expertise.map(field => (
+        <div>
+          <h3>{field.title}</h3>
+          <p class="tools">{field.tools}</p>
+          <p>{field.methods}</p>
+        </div>
+      ))}
+    </div>
+    <dl>
+      {languages.map(group => (
+        <div>
+          <dt>{group.title}</dt>
+          <dd>{group.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+<style>
+  section { background: #f3f9ff; }
+  .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; }
+  p { max-width: 42ch; text-wrap: pretty; }
+  .tools { margin-block: 14px 8px; color: var(--navy); font-weight: 550; }
+  @media (min-width: 841px) {
+    .fields > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  }
+  dl { display: flex; flex-wrap: wrap; gap: 18px 6%; margin-top: 36px; border-top: 1px solid var(--line); padding-top: 28px; }
+  dl div { display: flex; gap: 4px 14px; flex-wrap: wrap; }
+  dt { font-weight: 700; color: var(--navy); }
+  @media (max-width: 840px) {
+    .fields { grid-template-columns: 1fr; gap: 26px; }
+    p { max-width: 58ch; }
+    .tools { margin-block: 8px 4px; }
+  }
+</style>
