@@ -1,5 +1,5 @@
 ---
-import { certifications, education, stackLogo } from '../data/content';
+import { certifications, education } from '../data/content';
 import Icon from './Icon.astro';
 ---
 <section id="education" class="container section" aria-labelledby="education-heading">
@@ -18,13 +18,13 @@ import Icon from './Icon.astro';
     ))}
   </div>
   <ul class="certifications" aria-label="Certifications">
-    {certifications.map(name => (
-      <li><img src={stackLogo('AWS')} width="48" height="36" loading="lazy" alt="" />{name}</li>
+    {certifications.map(certification => (
+      <li><img src={certification.logo} width="48" height="36" loading="lazy" alt="" />{certification.name}</li>
     ))}
   </ul>
 </section>
 <style>
-  .schools, .certifications { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6vw; }
+  .schools, .certifications { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 6vw; }
   .school, li { display: flex; gap: 20px; }
   .certifications { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 30px; }
   li { align-items: center; color: var(--navy); font-weight: 650; }

@@ -30,8 +30,6 @@ portfolio/
 ```
 
 Edit **`src/data/content.ts`** to update the bio, career, featured links, expertise, education and certifications.
-Set `profile.joining` to `false` when the Salesforce role starts. This updates the intro,
-job description, metadata and Salesforce start date. The dates assume a 2026 transition.
 
 Astro generates responsive WebP images and a JPEG for social previews from
 `src/assets/paris.png`, an illustration based on Pierre’s original avatar.

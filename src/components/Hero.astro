@@ -10,7 +10,7 @@ import Icon from './Icon.astro';
       <div class="meta">
         <span class="status">
           <img src={profile.logo} width="40" height="28" alt="" />
-          {profile.joining ? 'Joining' : 'At'} {profile.company}
+          At {profile.company}
         </span>
         <span class="location"><Icon name="pin" size={18} /> {profile.location}</span>
       </div>
@@ -55,7 +55,7 @@ import Icon from './Icon.astro';
   h1 span { color: var(--cloud); }
   .role { color: var(--blue); font-size: clamp(1.38rem, 2.26vw, 1.96rem); letter-spacing: -.04em; font-weight: 680; line-height: 1.24; }
   .pitch { font-size: clamp(1.1rem, 1.43vw, 1.26rem); line-height: 1.6; margin-top: 21px; max-width: min(45vw, 515px); text-wrap: balance; }
-  .actions { gap: 12px; margin-top: 32px; }
+  .actions { flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .button { margin-right: 6px; box-shadow: 0 5px 14px #0176d32b; }
   .button svg { transition: transform .22s; }
   .button:hover svg { transform: translateY(3px); }
